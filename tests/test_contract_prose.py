@@ -10,12 +10,17 @@ validator to fail.
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = (ROOT / "skills/evidence-delivery-loop/SKILL.md").read_text(encoding="utf-8")
-SAFETY = (ROOT / "skills/evidence-delivery-loop/references/safety-matrix.md").read_text(encoding="utf-8")
-ROUTING = (ROOT / "skills/evidence-delivery-loop/references/format-routing.md").read_text(encoding="utf-8")
-OUTPUT = (ROOT / "skills/evidence-delivery-loop/references/output-contract.md").read_text(encoding="utf-8")
+SAFETY = (ROOT / "skills/evidence-delivery-loop/references/safety-matrix.md").read_text(
+    encoding="utf-8"
+)
+ROUTING = (ROOT / "skills/evidence-delivery-loop/references/format-routing.md").read_text(
+    encoding="utf-8"
+)
+OUTPUT = (ROOT / "skills/evidence-delivery-loop/references/output-contract.md").read_text(
+    encoding="utf-8"
+)
 
 
 def normalize_contract_text(text: str) -> str:
@@ -53,6 +58,7 @@ class FabricationAndProvenanceTests(unittest.TestCase):
 
     def test_no_conceal_provenance(self):
         import re
+
         self.assertTrue(
             re.search(r"conceal\s+provenance", SKILL),
             "SKILL.md must prohibit concealing provenance",
@@ -280,6 +286,7 @@ class OutputScalingTests(unittest.TestCase):
 
     def test_large_sets_use_file_output(self):
         import re
+
         self.assertTrue(
             re.search(r"complete\s+report\s+in\s+a\s+file", OUTPUT),
             "output-contract must direct large reports to a file",

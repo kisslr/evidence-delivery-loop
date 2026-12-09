@@ -1,16 +1,16 @@
+import re
 import shutil
 import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from io import StringIO
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import validate_skill
+import validate_skill  # noqa: E402 - scripts/ is not a package; the path is injected above
 
 
 class ValidatorTests(unittest.TestCase):
@@ -24,7 +24,9 @@ class ValidatorTests(unittest.TestCase):
 
     def test_invalid_name_is_detectable_by_repository_check(self):
         content = '---\nname: sample--bad\ndescription: "ok"\n---\n'
-        self.assertIn("skill name is not valid hyphen-case", validate_skill.validate_frontmatter(content))
+        self.assertIn(
+            "skill name is not valid hyphen-case", validate_skill.validate_frontmatter(content)
+        )
 
     def test_missing_frontmatter_is_rejected(self):
         self.assertTrue(validate_skill.validate_frontmatter("# no metadata\n"))
@@ -57,17 +59,56 @@ class ValidatorTests(unittest.TestCase):
             validate_skill.validate_frontmatter(content),
         )
 
+    def test_optional_frontmatter_keys_are_accepted(self):
+        content = (
+            '---\nname: sample\ndescription: "ok"\nlicense: MIT\n'
+            'compatibility: agent-skills\nmetadata:\n  version: "1.2.3"\n---\n'
+        )
+        self.assertEqual(validate_skill.validate_frontmatter(content), [])
+        self.assertEqual(
+            validate_skill.parse_frontmatter(content)["metadata"], {"version": "1.2.3"}
+        )
+
+    def test_metadata_inline_value_is_rejected(self):
+        content = '---\nname: sample\ndescription: "ok"\nmetadata: "1.2.3"\n---\n'
+        with self.assertRaisesRegex(ValueError, "block mapping"):
+            validate_skill.parse_frontmatter(content)
+
+    def test_duplicate_metadata_key_is_rejected(self):
+        content = (
+            '---\nname: sample\ndescription: "ok"\nmetadata:\n'
+            '  version: "1.0.0"\n  version: "1.0.1"\n---\n'
+        )
+        with self.assertRaisesRegex(ValueError, "duplicate metadata key"):
+            validate_skill.parse_frontmatter(content)
+
+    def test_stray_indentation_is_rejected(self):
+        content = '---\nname: sample\ndescription: "ok"\n  stray: value\n---\n'
+        with self.assertRaisesRegex(ValueError, "unexpected indentation"):
+            validate_skill.parse_frontmatter(content)
+
+    def test_metadata_version_must_look_like_semver(self):
+        content = '---\nname: sample\ndescription: "ok"\nmetadata:\n  version: "v1"\n---\n'
+        self.assertIn(
+            "metadata.version must look like 1.2.3",
+            validate_skill.validate_frontmatter(content),
+        )
+
     def test_validator_rejects_entrypoint_over_220_lines(self):
         candidate = self._repository_copy()
         skill_path = candidate / "skills/evidence-delivery-loop/SKILL.md"
-        skill_path.write_text(skill_path.read_text(encoding="utf-8") + ("\n" * 250), encoding="utf-8")
+        skill_path.write_text(
+            skill_path.read_text(encoding="utf-8") + ("\n" * 250), encoding="utf-8"
+        )
         errors = validate_skill.validate_repo(candidate)
         self.assertTrue(any("220 lines" in error for error in errors), errors)
 
     def test_validator_rejects_entrypoint_over_1100_words(self):
         candidate = self._repository_copy()
         skill_path = candidate / "skills/evidence-delivery-loop/SKILL.md"
-        skill_path.write_text(skill_path.read_text(encoding="utf-8") + "\n" + ("word " * 1200), encoding="utf-8")
+        skill_path.write_text(
+            skill_path.read_text(encoding="utf-8") + "\n" + ("word " * 1200), encoding="utf-8"
+        )
         errors = validate_skill.validate_repo(candidate)
         self.assertTrue(any("1100 words" in error for error in errors), errors)
 
@@ -165,7 +206,9 @@ class ValidatorTests(unittest.TestCase):
                 [str(ROOT), "--installed-skill", str(ROOT / "skills/evidence-delivery-loop")]
             )
         self.assertEqual(result, 1)
-        self.assertIn("installed skill directory must differ from source skill directory", output.getvalue())
+        self.assertIn(
+            "installed skill directory must differ from source skill directory", output.getvalue()
+        )
 
     def test_missing_installed_file_fails_release_contract(self):
         with tempfile.TemporaryDirectory() as directory:

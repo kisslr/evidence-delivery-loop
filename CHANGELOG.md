@@ -1,0 +1,64 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
+project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.3] - 2026-12-09
+
+### Added
+
+- Frontmatter accepts `license`, `compatibility`, and a nested `metadata` block; the skill
+  declares `license: MIT` and `metadata.version`.
+- `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `.editorconfig`, and Dependabot updates for GitHub
+  Actions.
+- `ruff.toml` plus `ruff check` and `ruff format --check` steps in CI.
+
+### Changed
+
+- CI runs on Python 3.9 through 3.13 instead of 3.11 alone.
+- Workflow actions are pinned to full commit SHAs, and runs are grouped by ref so a new
+  push cancels an older run on the same branch.
+- The archive limits are documented as an intentional duplication: the validator checks
+  both references, so neither copy may be removed on its own.
+
+## [0.1.2] - 2026-12-09
+
+### Added
+
+- Semantic-reversal guards in the validator: rewriting a deny as an allow now fails
+  validation, including for negated statements such as "never allow ...".
+- `tests/test_semantic_mutation.py`, one mutation per safeguard, each of which must fail.
+- Sensitive-scan errors name the matched pattern category without echoing its content.
+
+### Changed
+
+- `tests/test_behavior.py` renamed to `tests/test_contract_prose.py`; it detects prose
+  deletion, not reversed meaning.
+- `short_description` widened from 25 to 29 characters, and the failure message reports
+  the measured length.
+- Skill coordination is conditional, and the skill must not imitate an uninstalled skill.
+- S0 public-page reading is documented as requiring a header-first capability; without it
+  the fetch is S3.
+
+## [0.1.1] - 2026-09-15
+
+### Changed
+
+- Short router entrypoint with conditional references, explicit S1-S4 gates, fixed
+  processing limits, release-parity validation, and an independent forward-eval protocol.
+
+## [0.1.0] - 2026-09-08
+
+### Added
+
+- Initial release: a bounded audit-to-delivery loop with S0-S4 authorization gates.
+
+[Unreleased]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.2...v0.1.3
+[0.1.2]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/kisslr/evidence-delivery-loop/releases/tag/v0.1.0

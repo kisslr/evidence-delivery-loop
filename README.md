@@ -1,6 +1,6 @@
 # Evidence Delivery Loop
 
-> v0.1.2 | MIT | Python standard library only
+> v0.1.3 | MIT | Python standard library only
 
 你有一组需要交付的报告、代码、幻灯片、数据表或网页材料，但不确定它们是否完整、
 一致、可复现且满足提交要求。evidence-delivery-loop 将跨材料审计、复盘、计划、
@@ -65,8 +65,11 @@ skill 前仍需要明确的 S2 授权；Git push、登录、下载和上传仍�
 
     python -B scripts/validate_skill.py
     python -B -m unittest discover -s tests -v
+    ruff check .
+    ruff format --check .
 
-仓库只使用 Python 标准库。校验器检查结构、frontmatter、条件参考链接、敏感模式和可选
+运行时只使用 Python 标准库；开发期额外用 ruff 做 lint 和格式检查，CI 固定 0.17.6。
+校验器检查结构、frontmatter、条件参考链接、敏感模式和可选
 部署副本一致性；测试检查确定性契约，并用变异用例证明安全规则被改反时校验会失败。
 独立前向评估协议在 evaluations/forward-eval.md，
 必须用全新 agent 和合成临时工作区执行。协议未运行时，发布说明只能写“本地契约验证
@@ -74,11 +77,7 @@ skill 前仍需要明确的 S2 授权；Git push、登录、下载和上传仍�
 
 ## 版本
 
-| 版本 | 日期 | 变更 |
-| --- | --- | --- |
-| v0.1.2 | 2026-12-09 | 语义反转守卫与变异测试、S0 网页读取前提说明、敏感扫描错误可定位、Skill coordination 改为条件式 |
-| v0.1.1 | 2026-09-15 | 精简入口、条件参考路由、明确 S1-S4、固定处理上限、发布一致性校验与前向评估协议 |
-| v0.1.0 | 2026-09-08 | 首版发布 |
+变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## License
 

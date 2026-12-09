@@ -15,6 +15,11 @@ Before changing skill behavior:
 - do not claim that a format was rendered, code was executed, or an agent complied
   without fresh evidence.
 
+The archive limits, member count, extracted size, compression ratio, and the rule that
+they aggregate across nested archives, appear in both references/safety-matrix.md and
+references/format-routing.md on purpose. The validator compares both copies and fails
+when either drifts, so change them together and never delete one side as duplication.
+
 For release work, validate a fixed-tag installation in a temporary directory with
 --installed-skill before asking for S2 replacement of a global deployment. Keep Git
 push, account access, downloads, uploads, and external processing behind their own S3
