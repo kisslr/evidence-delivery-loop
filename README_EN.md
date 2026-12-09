@@ -1,6 +1,6 @@
 # Evidence Delivery Loop
 
-> v0.1.2 | MIT | Python standard library only
+> v0.1.3 | MIT | Python standard library only
 
 Evidence Delivery Loop connects cross-material audit, retrospective review, planning,
 authorized remediation, and independent verification into a traceable delivery workflow.
@@ -74,8 +74,11 @@ authorization. Git push, login, download, and upload each remain independent S3 
 
     python -B scripts/validate_skill.py
     python -B -m unittest discover -s tests -v
+    ruff check .
+    ruff format --check .
 
-The repository uses only the Python standard library. The validator checks structure,
+The runtime uses only the Python standard library; ruff adds lint and format checks during
+development, pinned to 0.17.6 in CI. The validator checks structure,
 frontmatter, conditional-reference links, sensitive patterns, and optional deployment
 parity; tests cover deterministic contracts and include mutation cases that must fail
 when a safeguard is reversed. The independent protocol at
@@ -85,11 +88,7 @@ not behavior validation.
 
 ## Changelog
 
-| Version | Date | Changes |
-| --- | --- | --- |
-| v0.1.2 | 2026-12-09 | Semantic-reversal guards and mutation tests, S0 page-fetch prerequisite, actionable sensitive-scan errors, conditional skill coordination |
-| v0.1.1 | 2026-09-15 | Short router, conditional references, explicit S1-S4 gates, fixed limits, release-parity validation, forward-eval protocol |
-| v0.1.0 | 2026-09-08 | Initial release |
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
