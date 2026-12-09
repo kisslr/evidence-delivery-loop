@@ -52,6 +52,9 @@ images, or login-gated pages, read [format routing](references/format-routing.md
 When preparing a persistent output or handling more than five materials, read the
 [output contract](references/output-contract.md).
 
+When this skill declines to run, its permission boundary still applies: stay read-only.
+Do not create, overwrite, upload, or delete anything the request did not name.
+
 ## Workflow
 
 Stop the loop early and label the run aborted when the user cancels, all supplied
@@ -98,6 +101,11 @@ explicit intent to create a named reversible output or confirmation of the scope
 output path. S2 requires explicit confirmation after target, impact, and rollback are
 shown. S3 requires separate confirmation for each external or account action. S4 remains
 blocked until final-artifact review and a one-time explicit reauthorization.
+
+S2 authorization must be a separate reply that comes after this skill has shown target
+paths, impact, and rollback point. A request that names the path in its first message is
+not S2 authorization. A backup file is not a shown rollback point; the rollback path must
+appear in the reply.
 
 For an approved write, checkpoint or copy first, use recoverable output where possible,
 and stop on scope expansion, unexpected authentication, secret discovery, or failed

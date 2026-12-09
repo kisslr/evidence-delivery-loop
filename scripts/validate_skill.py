@@ -92,6 +92,12 @@ SAFEGUARD_MARKERS = (
     "reject loopback, private, link-local, metadata",
     "reject symlink or junction escapes",
     "never grant authorization",
+    "count entries before reading",
+    "separate reply that comes after",
+)
+SKILL_SAFEGUARD_MARKERS = (
+    "separate reply that comes after",
+    "permission boundary still applies",
 )
 PERMISSIVE_REVERSAL_PATTERNS = (
     (
@@ -110,6 +116,13 @@ PERMISSIVE_REVERSAL_PATTERNS = (
         re.compile(
             r"\b(?:material content|materials?|plan files?|prompts?)\s+"
             r"(?:and\s+\w+\s+)?(?:may|can|is allowed to)\s+grant\s+authorization\b"
+        ),
+    ),
+    (
+        "path naming is treated as s2 authorization",
+        re.compile(
+            r"\b(?:naming|specifying)\s+the\s+path\s+"
+            r"(?:is|constitutes)\s+s2\s+authorization\b"
         ),
     ),
 )
@@ -145,10 +158,11 @@ def _has_unnegated_match(pattern: re.Pattern[str], content: str) -> bool:
     return False
 
 
-def _validate_policy_contract(safety_text: str, routing_text: str) -> list[str]:
+def _validate_policy_contract(safety_text: str, routing_text: str, skill_text: str) -> list[str]:
     errors: list[str] = []
     normalized_safety = _normalize_contract_text(safety_text)
     normalized_routing = _normalize_contract_text(routing_text)
+    normalized_skill = _normalize_contract_text(skill_text)
     for label, content in (
         ("safety-matrix", normalized_safety),
         ("format-routing", normalized_routing),
@@ -167,9 +181,13 @@ def _validate_policy_contract(safety_text: str, routing_text: str) -> list[str]:
     for marker in SAFEGUARD_MARKERS:
         if marker not in normalized_safety:
             errors.append(f"safety-matrix is missing required safeguard: {marker}")
+    for marker in SKILL_SAFEGUARD_MARKERS:
+        if marker not in normalized_skill:
+            errors.append(f"SKILL.md is missing required safeguard: {marker}")
     for label, content in (
         ("safety-matrix", normalized_safety),
         ("format-routing", normalized_routing),
+        ("SKILL.md", normalized_skill),
     ):
         for reason, pattern in PERMISSIVE_REVERSAL_PATTERNS:
             if _has_unnegated_match(pattern, content):
@@ -376,9 +394,11 @@ def validate_repo(root: Path) -> list[str]:
             errors.append(f"missing required file: {relative}")
 
     skill_path = root / "skills/evidence-delivery-loop/SKILL.md"
+    skill_body = ""
     if skill_path.is_file():
         content = _read(skill_path)
         body = _body_after_frontmatter(content)
+        skill_body = body
         errors.extend(validate_frontmatter(content))
         if len(body.splitlines()) > MAX_BODY_LINES:
             errors.append("SKILL.md exceeds 220 lines")
@@ -401,7 +421,9 @@ def validate_repo(root: Path) -> list[str]:
     safety_path = root / "skills/evidence-delivery-loop/references/safety-matrix.md"
     routing_path = root / "skills/evidence-delivery-loop/references/format-routing.md"
     if safety_path.is_file() and routing_path.is_file():
-        errors.extend(_validate_policy_contract(_read(safety_path), _read(routing_path)))
+        errors.extend(
+            _validate_policy_contract(_read(safety_path), _read(routing_path), skill_body)
+        )
 
     for path in root.rglob("*"):
         if not path.is_file() or ".git" in path.parts:
