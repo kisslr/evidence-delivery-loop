@@ -1,3 +1,12 @@
+"""Prose presence checks for the published contract.
+
+These tests assert that required phrases still exist in the skill text. They detect
+deletion and rewording, not semantic reversal: turning "Reject loopback" into "Allow
+loopback" keeps every assertion here green. Semantic reversals are covered separately
+by tests/test_semantic_mutation.py, which mutates each safeguard and requires the
+validator to fail.
+"""
+
 import unittest
 from pathlib import Path
 
@@ -75,9 +84,8 @@ class PathAndNetworkSafetyTests(unittest.TestCase):
         self.assertIn("metadata", SAFETY)
 
     def test_dangerous_protocol_rejection(self):
-        lower_safety = SAFETY.lower()
-        has_protocol_rule = "http" in lower_safety or "protocol" in lower_safety
-        self.assertTrue(has_protocol_rule, "safety-matrix must address protocol restrictions")
+        self.assertIn("dangerous-protocol", SAFETY)
+        self.assertIn("reject loopback, private, link-local, metadata", NORMALIZED_SAFETY)
 
     def test_scan_bounds_are_documented(self):
         self.assertIn("depth", SAFETY)
