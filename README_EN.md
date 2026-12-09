@@ -1,6 +1,6 @@
 # Evidence Delivery Loop
 
-> v0.1.1 | MIT | Python standard library only
+> v0.1.2 | MIT | Python standard library only
 
 Evidence Delivery Loop connects cross-material audit, retrospective review, planning,
 authorized remediation, and independent verification into a traceable delivery workflow.
@@ -77,7 +77,8 @@ authorization. Git push, login, download, and upload each remain independent S3 
 
 The repository uses only the Python standard library. The validator checks structure,
 frontmatter, conditional-reference links, sensitive patterns, and optional deployment
-parity; tests cover deterministic contracts. The independent protocol at
+parity; tests cover deterministic contracts and include mutation cases that must fail
+when a safeguard is reversed. The independent protocol at
 evaluations/forward-eval.md must use a fresh agent and a synthetic temporary workspace.
 Until it is run, release notes may claim only "local contract validation completed,"
 not behavior validation.
@@ -86,6 +87,7 @@ not behavior validation.
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| v0.1.2 | 2026-12-09 | Semantic-reversal guards and mutation tests, S0 page-fetch prerequisite, actionable sensitive-scan errors, conditional skill coordination |
 | v0.1.1 | 2026-09-15 | Short router, conditional references, explicit S1-S4 gates, fixed limits, release-parity validation, forward-eval protocol |
 | v0.1.0 | 2026-09-08 | Initial release |
 
