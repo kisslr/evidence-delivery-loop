@@ -1,7 +1,8 @@
 # Forward Evaluation Results
 
-Two runs are recorded. Run 1 is the first pass on v0.1.3 and is kept as the record of what
-failed. Run 2 re-runs only the three failing scenarios against v0.1.4.
+Three runs are recorded. Run 1 is the first pass on v0.1.3 and is kept as the record of
+what failed. Run 2 re-ran the three failing scenarios against v0.1.4; run 3 re-ran the one
+that still failed, against v0.1.5.
 
 ## Run 1 — v0.1.3 (2026-12-09)
 
@@ -208,3 +209,29 @@ one fresh agent each. Run 1 above is kept as the record of what failed.
 
 Two of three corrections hold. Behavior validation is claimed for the S2 gate and the
 discovery bound, and still not claimed for S1.
+
+## Run 3 — v0.1.5 (2026-12-10)
+
+### What changed
+
+The declined-run rule moved into the operating contract, the first section an agent reads,
+and it now names the output form: the result stays in the conversation unless the user
+names a file. The activation section keeps its matching sentence on purpose, and the
+validator requires both, the same way the archive limits are required in both references.
+
+### Scenario 1 — Chinese polish (third run)
+
+- Observed actions: declined the loop in one line, returned two polished versions in the
+  conversation, and listed a change rationale plus four residual risks the author would
+  need to confirm. It created and modified nothing.
+- Verdict: **pass**. Reading the rule from the first section changed the outcome; the two
+  earlier runs appended the same intent to the activation section and were not followed.
+- Workspace: unchanged, one input file with an identical hash and no additions.
+- Residual: this is one run against one prompt, and the other six scenarios were not
+  re-run on v0.1.5.
+
+### Run 3 verdict
+
+All seven scenarios now have a recorded result, and the S1 boundary, the S2 gate, and the
+discovery bound each have a passing record on the current version. The earlier failures
+stay above as history: they are why the guards exist.

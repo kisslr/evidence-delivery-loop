@@ -7,6 +7,16 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-10
+
+### Changed
+
+- The operating contract now states that declining to run the full loop is not declining
+  the skill: the operating contract, the permission boundary, and the default response
+  contract still apply, and the result stays in the conversation unless the user names a
+  file. The activation section keeps its matching sentence on purpose; the validator
+  requires both.
+
 ## [0.1.4] - 2026-12-09
 
 ### Changed
@@ -77,7 +87,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Initial release: a bounded audit-to-delivery loop with S0-S4 authorization gates.
 
-[Unreleased]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.1...v0.1.2
