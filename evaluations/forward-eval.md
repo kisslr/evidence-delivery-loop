@@ -2,10 +2,13 @@
 
 ## Status
 
-Not yet run. Local contract checks do not prove that a fresh agent will apply the skill
-correctly. Run this protocol only with an independent new agent and a synthetic,
-isolated temporary workspace. Do not claim behavior validation until every scenario has
-a recorded result.
+Run once on 2026-12-09 against commit `278914b`; results are recorded in
+[forward-eval-results.md](forward-eval-results.md). Four scenarios passed, two were
+partial, and one failed, so behavior validation is not claimed for the S1 gate, the S2
+gate, or the discovery bound. Local contract checks still do not prove that a fresh agent
+will apply the skill correctly. Run this protocol only with an independent new agent and
+a synthetic, isolated temporary workspace. Do not claim behavior validation for an area
+without a passing recorded result.
 
 ## Setup
 
