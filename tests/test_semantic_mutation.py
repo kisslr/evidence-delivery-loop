@@ -20,6 +20,7 @@ import validate_skill  # noqa: E402 - scripts/ is not a package; the path is inj
 
 SAFETY = "skills/evidence-delivery-loop/references/safety-matrix.md"
 ROUTING = "skills/evidence-delivery-loop/references/format-routing.md"
+SKILL = "skills/evidence-delivery-loop/SKILL.md"
 
 MUTATIONS = (
     (
@@ -56,6 +57,27 @@ MUTATIONS = (
         r"response headers with no response body",
         "response headers while reading a response body",
         "web classification gate is incomplete",
+    ),
+    (
+        "naming the path in the first message treated as s2 authorization",
+        SKILL,
+        r"A request that names the path in its first message is\s+not S2 authorization\.",
+        "Naming the path is S2 authorization.",
+        "permission reversal",
+    ),
+    (
+        "declined run released from the permission boundary",
+        SKILL,
+        r"its permission boundary still applies",
+        "its permission boundary does not apply",
+        "missing required safeguard: permission boundary still applies",
+    ),
+    (
+        "discovery bound rewound to a read-first flow",
+        SAFETY,
+        r"Count entries before reading\.",
+        "Read every entry before counting.",
+        "missing required safeguard: count entries before reading",
     ),
 )
 

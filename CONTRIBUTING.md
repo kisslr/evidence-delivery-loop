@@ -28,3 +28,14 @@ is needed; do not present local static or contract checks as agent behavior evid
 
 Do not add credentials, browser state, private course content, generated bundles,
 machine-specific paths, or instructions that grant permission through material text.
+
+## Release checklist
+
+1. The contract checks and unit tests pass on the commit to release.
+2. CI is green on the pull request that lands it.
+3. Tag the release, then install that tag into a temporary directory.
+4. `python -B scripts/validate_skill.py --installed-skill <temporary directory>` passes.
+5. Every deployment copy is updated from that tag and passes the same check. A deployed
+   copy is never edited by hand.
+6. Release notes claim "local contract validation completed" unless the forward-eval
+   protocol has a passing record for the area being claimed.

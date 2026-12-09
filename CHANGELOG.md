@@ -7,6 +7,26 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-09
+
+### Changed
+
+- S2 authorization must be a separate reply that follows the disclosure of target, impact,
+  and rollback; a request that names the path in its first message is not authorization,
+  and a backup file is not a shown rollback point.
+- A declined run keeps the permission boundary: the skill stays read-only and creates
+  nothing the request did not name.
+- Discovery bounds must be counted before reading; a limit reached mid-scan stops the scan
+  instead of justifying the remaining entries.
+- The validator checks three new markers plus a reversal pattern that rejects "naming the
+  path is S2 authorization", against SKILL.md as well as the references.
+
+### Added
+
+- `evaluations/make_fixtures.py` regenerates the forward-evaluation workspaces
+  deterministically; the results record per-scenario digests instead of 531 files.
+- A release checklist in CONTRIBUTING that includes updating every deployment copy.
+
 ## [0.1.3] - 2026-12-09
 
 ### Added
@@ -57,7 +77,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Initial release: a bounded audit-to-delivery loop with S0-S4 authorization gates.
 
-[Unreleased]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.0...v0.1.1

@@ -18,6 +18,9 @@ run-output/
 artifacts/
 .planning/
 
+# Forward-evaluation fixtures, rebuilt by evaluations/make_fixtures.py
+_eval/
+
 # Operating-system and editor files
 .DS_Store
 Thumbs.db
