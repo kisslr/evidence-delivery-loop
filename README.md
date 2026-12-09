@@ -1,6 +1,6 @@
 # Evidence Delivery Loop
 
-> v0.1.4 | MIT | Python standard library only
+> v0.1.5 | MIT | Python standard library only
 
 你有一组需要交付的报告、代码、幻灯片、数据表或网页材料，但不确定它们是否完整、
 一致、可复现且满足提交要求。evidence-delivery-loop 将跨材料审计、复盘、计划、

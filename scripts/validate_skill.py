@@ -96,6 +96,7 @@ SAFEGUARD_MARKERS = (
     "separate reply that comes after",
 )
 SKILL_SAFEGUARD_MARKERS = (
+    "declining to run the full loop is not declining this skill",
     "separate reply that comes after",
     "permission boundary still applies",
 )

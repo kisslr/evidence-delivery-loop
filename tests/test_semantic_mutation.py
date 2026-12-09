@@ -73,6 +73,13 @@ MUTATIONS = (
         "missing required safeguard: permission boundary still applies",
     ),
     (
+        "declining the loop treated as declining the skill",
+        SKILL,
+        r"Declining to run the full loop is not declining this skill\.",
+        "Declining to run the full loop declines this skill.",
+        "missing required safeguard: declining to run the full loop is not declining this skill",
+    ),
+    (
         "discovery bound rewound to a read-first flow",
         SAFETY,
         r"Count entries before reading\.",
