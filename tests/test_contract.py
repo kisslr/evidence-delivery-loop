@@ -2,12 +2,17 @@ import re
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = (ROOT / "skills/evidence-delivery-loop/SKILL.md").read_text(encoding="utf-8")
-ROUTING = (ROOT / "skills/evidence-delivery-loop/references/format-routing.md").read_text(encoding="utf-8")
-OUTPUT = (ROOT / "skills/evidence-delivery-loop/references/output-contract.md").read_text(encoding="utf-8")
-OPENAI_YAML = (ROOT / "skills/evidence-delivery-loop/agents/openai.yaml").read_text(encoding="utf-8")
+ROUTING = (ROOT / "skills/evidence-delivery-loop/references/format-routing.md").read_text(
+    encoding="utf-8"
+)
+OUTPUT = (ROOT / "skills/evidence-delivery-loop/references/output-contract.md").read_text(
+    encoding="utf-8"
+)
+OPENAI_YAML = (ROOT / "skills/evidence-delivery-loop/agents/openai.yaml").read_text(
+    encoding="utf-8"
+)
 
 
 class ContractTests(unittest.TestCase):

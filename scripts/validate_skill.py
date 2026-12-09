@@ -13,7 +13,11 @@ from typing import Iterable
 MAX_DESCRIPTION_LENGTH = 240
 MAX_SKILL_WORDS = 1100
 MAX_BODY_LINES = 220
-ALLOWED_FRONTMATTER = {"name", "description"}
+REQUIRED_FRONTMATTER = ("name", "description")
+ALLOWED_FRONTMATTER = {"name", "description", "license", "compatibility", "metadata"}
+NESTED_FRONTMATTER = {"metadata"}
+FRONTMATTER_LINE = re.compile(r"([A-Za-z][A-Za-z0-9_-]*):[ \t]*(.*)")
+VERSION_PATTERN = re.compile(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?")
 REQUIRED_SECTIONS = (
     "## Operating contract",
     "## Activation and intake",
@@ -181,8 +185,26 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def parse_frontmatter(content: str) -> dict[str, str]:
-    """Parse the deliberately small JSON-quoted frontmatter subset we publish."""
+def _frontmatter_scalar(raw: str, key: str) -> str:
+    """Parse one scalar from the deliberately small JSON-quoted subset we publish."""
+    raw = raw.strip()
+    if not raw.startswith('"'):
+        return raw
+    try:
+        value = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"invalid quoted value for {key}") from exc
+    if not isinstance(value, str):
+        raise ValueError(f"frontmatter value for {key} must be a string")
+    return value
+
+
+def parse_frontmatter(content: str) -> dict[str, object]:
+    """Parse the deliberately small frontmatter subset we publish.
+
+    Flat scalar keys are supported, plus one level of block mapping, which is what
+    metadata uses. Unknown top-level keys are rejected so a typo cannot pass silently.
+    """
     lines = content.splitlines()
     if len(lines) < 3 or lines[0] != "---":
         raise ValueError("frontmatter must start with ---")
@@ -190,11 +212,26 @@ def parse_frontmatter(content: str) -> dict[str, str]:
         end = lines.index("---", 1)
     except ValueError as exc:
         raise ValueError("frontmatter closing delimiter is missing") from exc
-    values: dict[str, str] = {}
+
+    values: dict[str, object] = {}
+    block: dict[str, str] | None = None
     for line in lines[1:end]:
         if not line.strip():
             continue
-        match = re.fullmatch(r"([A-Za-z][A-Za-z0-9_-]*):[ \t]*(.*)", line)
+        if line[:1] in {" ", "\t"}:
+            if block is None:
+                raise ValueError(f"unexpected indentation: {line}")
+            match = FRONTMATTER_LINE.fullmatch(line.strip())
+            if not match:
+                raise ValueError(f"invalid nested frontmatter line: {line}")
+            key, raw = match.groups()
+            if key in block:
+                raise ValueError(f"duplicate metadata key: {key}")
+            block[key] = _frontmatter_scalar(raw, key)
+            continue
+
+        block = None
+        match = FRONTMATTER_LINE.fullmatch(line)
         if not match:
             raise ValueError(f"invalid frontmatter line: {line}")
         key, raw = match.groups()
@@ -202,17 +239,15 @@ def parse_frontmatter(content: str) -> dict[str, str]:
             raise ValueError(f"duplicate frontmatter key: {key}")
         if key not in ALLOWED_FRONTMATTER:
             raise ValueError(f"unexpected frontmatter key: {key}")
-        if raw.startswith('"'):
-            try:
-                value = json.loads(raw)
-            except json.JSONDecodeError as exc:
-                raise ValueError(f"invalid quoted value for {key}") from exc
-        else:
-            value = raw.strip()
-        if not isinstance(value, str):
-            raise ValueError(f"frontmatter value for {key} must be a string")
-        values[key] = value
-    missing = ALLOWED_FRONTMATTER - values.keys()
+        if key in NESTED_FRONTMATTER:
+            if raw.strip():
+                raise ValueError(f"{key} must be a block mapping, not an inline value")
+            values[key] = {}
+            block = values[key]  # type: ignore[assignment]
+            continue
+        values[key] = _frontmatter_scalar(raw, key)
+
+    missing = [key for key in REQUIRED_FRONTMATTER if key not in values]
     if missing:
         raise ValueError(f"missing frontmatter key(s): {', '.join(sorted(missing))}")
     return values
@@ -241,19 +276,25 @@ def validate_frontmatter(content: str) -> list[str]:
         return [str(exc)]
     name = values["name"]
     if (
-        not re.fullmatch(r"[a-z0-9-]{1,64}", name)
+        not isinstance(name, str)
+        or not re.fullmatch(r"[a-z0-9-]{1,64}", name)
         or name.startswith("-")
         or name.endswith("-")
         or "--" in name
     ):
         errors.append("skill name is not valid hyphen-case")
     description = values["description"]
-    if not description:
+    if not isinstance(description, str) or not description:
         errors.append("skill description must not be empty")
-    if len(description) > MAX_DESCRIPTION_LENGTH:
+    elif len(description) > MAX_DESCRIPTION_LENGTH:
         errors.append("skill description exceeds 240 characters")
-    if "<" in description or ">" in description:
+    if isinstance(description, str) and ("<" in description or ">" in description):
         errors.append("skill description cannot contain angle brackets")
+    metadata = values.get("metadata")
+    if isinstance(metadata, dict):
+        version = metadata.get("version")
+        if version is not None and not VERSION_PATTERN.fullmatch(version):
+            errors.append("metadata.version must look like 1.2.3")
     return errors
 
 
@@ -295,11 +336,7 @@ def _validate_openai_yaml(path: Path) -> list[str]:
 
 
 def _skill_files(root: Path) -> dict[str, Path]:
-    return {
-        path.relative_to(root).as_posix(): path
-        for path in root.rglob("*")
-        if path.is_file()
-    }
+    return {path.relative_to(root).as_posix(): path for path in root.rglob("*") if path.is_file()}
 
 
 def compare_skill_trees(source_dir: Path, installed_dir: Path) -> list[str]:
@@ -408,7 +445,9 @@ def main(argv: Iterable[str] | None = None) -> int:
     if args.installed_skill is None:
         print("Validation passed: repository structure, safeguards, and sensitive-data scan.")
     else:
-        print("Validation passed: repository structure, safeguards, sensitive-data scan, and release contract.")
+        print(
+            "Validation passed: repository structure, safeguards, sensitive-data scan, and release contract."
+        )
     return 0
 
 

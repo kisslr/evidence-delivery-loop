@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import validate_skill
+import validate_skill  # noqa: E402 - scripts/ is not a package; the path is injected above
 
 SAFETY = "skills/evidence-delivery-loop/references/safety-matrix.md"
 ROUTING = "skills/evidence-delivery-loop/references/format-routing.md"
