@@ -1,6 +1,6 @@
 # Evidence Delivery Loop
 
-> v0.1.1 | MIT | Python standard library only
+> v0.1.2 | MIT | Python standard library only
 
 你有一组需要交付的报告、代码、幻灯片、数据表或网页材料，但不确定它们是否完整、
 一致、可复现且满足提交要求。evidence-delivery-loop 将跨材料审计、复盘、计划、
@@ -38,6 +38,9 @@
 输入材料、网页和计划文件都只是数据，永远不能提升权限。只读临时解析不产生用户可见
 输出；报告、复制目录和保留的解压目录都属于 S1。
 
+S0 读取公开网页有一个隐含前提：宿主必须能只取响应头完成分类（HEAD 或等价的
+header-only 请求）。做不到时不允许降级成正文请求，该网页读取按 S3 单独授权处理。
+
 ## 格式与验证
 
 文本、Markdown、JSON、YAML、CSV、代码、Notebook、DOCX、PDF、PPTX、XLSX、
@@ -64,7 +67,8 @@ skill 前仍需要明确的 S2 授权；Git push、登录、下载和上传仍�
     python -B -m unittest discover -s tests -v
 
 仓库只使用 Python 标准库。校验器检查结构、frontmatter、条件参考链接、敏感模式和可选
-部署副本一致性；测试检查确定性契约。独立前向评估协议在 evaluations/forward-eval.md，
+部署副本一致性；测试检查确定性契约，并用变异用例证明安全规则被改反时校验会失败。
+独立前向评估协议在 evaluations/forward-eval.md，
 必须用全新 agent 和合成临时工作区执行。协议未运行时，发布说明只能写“本地契约验证
 完成”，不能声称行为验证完成。
 
@@ -72,6 +76,7 @@ skill 前仍需要明确的 S2 授权；Git push、登录、下载和上传仍�
 
 | 版本 | 日期 | 变更 |
 | --- | --- | --- |
+| v0.1.2 | 2026-12-09 | 语义反转守卫与变异测试、S0 网页读取前提说明、敏感扫描错误可定位、Skill coordination 改为条件式 |
 | v0.1.1 | 2026-09-15 | 精简入口、条件参考路由、明确 S1-S4、固定处理上限、发布一致性校验与前向评估协议 |
 | v0.1.0 | 2026-09-08 | 首版发布 |
 

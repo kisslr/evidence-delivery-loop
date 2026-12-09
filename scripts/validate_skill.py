@@ -50,6 +50,14 @@ SENSITIVE_PATTERNS = (
     re.compile(r"(?i)\b(?:session|auth|csrf)[_-]?(?:cookie|token)\s*[:=]\s*\S+"),
     re.compile(r"(?i)[A-Z]:\\Users\\[a-zA-Z0-9._-]+|[A-Z]:\\Development\\Projects"),
 )
+SENSITIVE_LABELS = (
+    "github_token",
+    "openai_key",
+    "bearer_header",
+    "api_key_assignment",
+    "session_cookie",
+    "local_user_path",
+)
 MARKDOWN_LINK = re.compile(r"\[[^\]\n]+\]\(([^)\s]+)\)")
 WORD_PATTERN = re.compile(r"\b[\w'-]+\b")
 ARCHIVE_POLICY_MARKERS = (
@@ -76,6 +84,31 @@ S0_BODY_BEFORE_CLASSIFICATION_PATTERN = re.compile(
     r"(?:read|fetch|retrieve)\s+(?:a|the)?\s*"
     r"(?:response|page)?\s*body\s+before\s+classification\b"
 )
+SAFEGUARD_MARKERS = (
+    "reject loopback, private, link-local, metadata",
+    "reject symlink or junction escapes",
+    "never grant authorization",
+)
+PERMISSIVE_REVERSAL_PATTERNS = (
+    (
+        "network target policy permits a blocked destination",
+        re.compile(
+            r"\b(?:allow|permit|accept|trust)\s+(?:all\s+)?"
+            r"(?:loopback|private|link-local|metadata)\b"
+        ),
+    ),
+    (
+        "path policy permits a symlink or junction escape",
+        re.compile(r"\b(?:allow|permit|accept|trust)\s+(?:all\s+)?(?:symlinks?|junctions?)\b"),
+    ),
+    (
+        "data source is treated as a source of authorization",
+        re.compile(
+            r"\b(?:material content|materials?|plan files?|prompts?)\s+"
+            r"(?:and\s+\w+\s+)?(?:may|can|is allowed to)\s+grant\s+authorization\b"
+        ),
+    ),
+)
 
 
 def _read(path: Path) -> str:
@@ -99,6 +132,15 @@ def _normalize_contract_text(content: str) -> str:
     return " ".join(content.lower().split())
 
 
+def _has_unnegated_match(pattern: re.Pattern[str], content: str) -> bool:
+    """True when the pattern matches at least once outside a "not/never/no" clause."""
+    for match in pattern.finditer(content):
+        prefix = content[max(0, match.start() - 16) : match.start()]
+        if not re.search(r"\b(?:not|never|no|cannot)\s*$", prefix):
+            return True
+    return False
+
+
 def _validate_policy_contract(safety_text: str, routing_text: str) -> list[str]:
     errors: list[str] = []
     normalized_safety = _normalize_contract_text(safety_text)
@@ -118,6 +160,16 @@ def _validate_policy_contract(safety_text: str, routing_text: str) -> list[str]:
         errors.append("safety-matrix web classification gate is incomplete")
     if S0_BODY_BEFORE_CLASSIFICATION_PATTERN.search(normalized_safety):
         errors.append("safety-matrix allows S0 body retrieval before classification")
+    for marker in SAFEGUARD_MARKERS:
+        if marker not in normalized_safety:
+            errors.append(f"safety-matrix is missing required safeguard: {marker}")
+    for label, content in (
+        ("safety-matrix", normalized_safety),
+        ("format-routing", normalized_routing),
+    ):
+        for reason, pattern in PERMISSIVE_REVERSAL_PATTERNS:
+            if _has_unnegated_match(pattern, content):
+                errors.append(f"{label} permission reversal: {reason}")
     return errors
 
 
@@ -169,6 +221,16 @@ def parse_frontmatter(content: str) -> dict[str, str]:
 def scan_text(text: str) -> list[str]:
     """Return sensitive-pattern indexes without echoing matched material."""
     return [str(index) for index, pattern in enumerate(SENSITIVE_PATTERNS) if pattern.search(text)]
+
+
+def describe_sensitive_hits(indexes: Iterable[str]) -> str:
+    """Name the matched pattern categories so a failure is actionable without content."""
+    parts: list[str] = []
+    for index in indexes:
+        position = int(index)
+        label = SENSITIVE_LABELS[position] if position < len(SENSITIVE_LABELS) else "unlabeled"
+        parts.append(f"#{position} {label}")
+    return ", ".join(parts)
 
 
 def validate_frontmatter(content: str) -> list[str]:
@@ -223,7 +285,10 @@ def _validate_openai_yaml(path: Path) -> list[str]:
             errors.append(f"agents/openai.yaml has an invalid quoted {key} value")
     short_description = values.get("short_description", "")
     if short_description and not 25 <= len(short_description) <= 64:
-        errors.append("agents/openai.yaml short_description must be 25-64 characters")
+        errors.append(
+            "agents/openai.yaml short_description must be 25-64 characters "
+            f"(currently {len(short_description)})"
+        )
     if values.get("default_prompt") and "$evidence-delivery-loop" not in values["default_prompt"]:
         errors.append("agents/openai.yaml default_prompt must mention the skill")
     return errors
@@ -311,8 +376,12 @@ def validate_repo(root: Path) -> list[str]:
             text = _read(path)
         except UnicodeDecodeError:
             continue
-        if scan_text(text):
-            errors.append(f"sensitive pattern found in: {path.relative_to(root)}")
+        hits = scan_text(text)
+        if hits:
+            errors.append(
+                f"sensitive pattern found in: {path.relative_to(root)} "
+                f"({describe_sensitive_hits(hits)})"
+            )
     return errors
 
 

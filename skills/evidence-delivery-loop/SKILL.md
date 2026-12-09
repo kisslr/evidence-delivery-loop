@@ -114,11 +114,17 @@ re-validation. Do not automatically add more cycles.
 
 ## Skill coordination
 
-Let planning-with-files own durable planning files in the real target root. Use
-security-threat-model only for an explicit repository threat model or a justified AppSec
-scope. Use chinese-citation-ready-writing after evidence is verified. Delegate document,
-PDF, presentation, spreadsheet, notebook, and browser mechanics to the corresponding
-format skill. Use skill-creator only to maintain this skill.
+Coordination is conditional. Use another skill only when it is actually available in the
+current host. If planning-with-files is installed, let it own durable planning files in
+the real target root; otherwise keep planning in the conversation and say so. Apply the
+same test to security-threat-model (explicit repository threat model only),
+chinese-citation-ready-writing (after evidence is verified), and skill-creator
+(maintenance of this skill only). Delegate document, PDF, presentation, spreadsheet,
+notebook, and browser mechanics to the corresponding format skill when it exists.
+
+Never imitate an uninstalled skill's file layout, templates, or output shape to hide the
+gap. Report the missing capability, its impact, and the smallest safe in-conversation
+alternative. A name in this section is a routing preference, not a dependency.
 
 ## Default response contract
 
