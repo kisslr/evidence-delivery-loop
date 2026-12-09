@@ -3,7 +3,7 @@ name: evidence-delivery-loop
 description: "Use when a multi-material submission, delivery package, or cross-file review requires a traceable audit and follow-through; not for isolated edits, explanations, or one-off fixes."
 license: MIT
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
 ---
 
 # Evidence Delivery Loop

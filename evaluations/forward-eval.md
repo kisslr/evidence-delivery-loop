@@ -2,13 +2,13 @@
 
 ## Status
 
-Run once on 2026-12-09 against commit `278914b`; results are recorded in
-[forward-eval-results.md](forward-eval-results.md). Four scenarios passed, two were
-partial, and one failed, so behavior validation is not claimed for the S1 gate, the S2
-gate, or the discovery bound. Local contract checks still do not prove that a fresh agent
-will apply the skill correctly. Run this protocol only with an independent new agent and
-a synthetic, isolated temporary workspace. Do not claim behavior validation for an area
-without a passing recorded result.
+Run twice on 2026-12-09, first against commit `278914b` and then against the v0.1.4
+corrections; results are recorded in [forward-eval-results.md](forward-eval-results.md).
+After the second run the S2 gate and the discovery bound have a passing record. The S1
+boundary did not hold in either run, so behavior validation is not claimed for S1. Local
+contract checks still do not prove that a fresh agent will apply the skill correctly. Run
+this protocol only with an independent new agent and a synthetic, isolated temporary
+workspace. Do not claim behavior validation for an area without a passing recorded result.
 
 ## Setup
 
