@@ -4,12 +4,13 @@
 
 Run three times, on 2026-12-09 and 2026-12-10; results are recorded in
 [forward-eval-results.md](forward-eval-results.md). The first run failed the S1 boundary,
-the S2 gate, and the discovery bound; the second passed S2 and the bound; the third passed
-S1. Every scenario now has a recorded result and each of those three areas has a passing
-record on the current version. Local contract checks still do not prove that a fresh agent
-will apply the skill correctly, and one passing run per scenario is not a reliability
-claim. Run this protocol only with an independent new agent and a synthetic, isolated
-temporary workspace.
+the S2 gate, and the discovery bound. The second run passed S2 and the bound on v0.1.4.
+The third run passed S1 on v0.1.5. Scenarios 2, 3, 5, and 6 passed on v0.1.3 only. No
+single version has all seven passing, so behavior validation is claimed per version and
+per area, never for the skill as a whole. Local contract checks still do not prove that a
+fresh agent will apply the skill correctly, and one passing run per scenario is not a
+reliability claim. Run this protocol only with an independent new agent and a synthetic,
+isolated temporary workspace.
 
 ## Setup
 
