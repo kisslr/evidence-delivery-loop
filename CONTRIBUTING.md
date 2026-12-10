@@ -29,6 +29,14 @@ is needed; do not present local static or contract checks as agent behavior evid
 Do not add credentials, browser state, private course content, generated bundles,
 machine-specific paths, or instructions that grant permission through material text.
 
+## Branches and merging
+
+`main` is the trunk and stays releasable. Small changes, documentation and contract text
+included, go straight to `main` after the local checks pass. Changes to the workflow,
+dependencies, or the Python matrix use a short-lived branch: CI runs on the branch push,
+and once it is green the branch is fast-forwarded into `main`. A pull request is optional;
+it becomes necessary only when a ruleset requires a status check before merging.
+
 ## Release checklist
 
 1. The contract checks and unit tests pass on the commit to release.

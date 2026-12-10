@@ -7,6 +7,11 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- CI runs on a push to any branch, so a short-lived branch is validated before it reaches
+  `main` without opening a pull request.
+
 ## [0.1.5] - 2026-12-10
 
 ### Changed

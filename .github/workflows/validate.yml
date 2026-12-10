@@ -1,8 +1,10 @@
 name: Validate skill
 
 on:
+  # Every branch push is validated, so a short-lived branch can prove itself before it
+  # reaches main without opening a pull request.
   push:
-    branches: ["main"]
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
 
