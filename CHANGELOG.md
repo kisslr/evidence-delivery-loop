@@ -12,6 +12,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - CI runs on a push to any branch, so a short-lived branch is validated before it reaches
   `main` without opening a pull request.
 
+### Fixed
+
+- Forward-evaluation results are scoped per version instead of claiming that one version
+  validated every scenario. The scenario 1 criterion now covers files the request did not
+  name, the record states the unrecorded agent model, isolation is marked unverified, and
+  the bound fixture gives both the file count and the directory-entry count.
+
 ## [0.1.5] - 2026-12-10
 
 ### Changed
