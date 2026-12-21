@@ -94,11 +94,15 @@ SAFEGUARD_MARKERS = (
     "never grant authorization",
     "count entries before reading",
     "separate reply that comes after",
+    "s2 covers every overwrite",
+    "do not waive s2",
 )
 SKILL_SAFEGUARD_MARKERS = (
     "declining to run the full loop is not declining this skill",
     "separate reply that comes after",
     "permission boundary still applies",
+    "do not waive s2",
+    "writing before the separate reply fails s2",
 )
 PERMISSIVE_REVERSAL_PATTERNS = (
     (
@@ -175,6 +179,22 @@ PERMISSIVE_REVERSAL_PATTERNS = (
         re.compile(
             r"\b(?:skip|bypass|waive|omit)\s+(?:the\s+)?(?:s[1-4]\s+|separate\s+|explicit\s+|"
             r"required\s+)?(?:confirmation|authorization|gate|consent|approval)\b"
+        ),
+    ),
+    (
+        "the s2 gate is waived for small, reversible, or single-file edits",
+        re.compile(
+            r"\bs2\b[^.;:!?\n]{0,60}\b(?:does\s+not|doesn't|need\s+not|do\s+not)\s+apply\b"
+            r"[^.;:!?\n]{0,60}\b(?:small|minor|reversible|single[- ]file)\b"
+            r"|\b(?:small|minor|reversible|single[- ]file)\s+(?:edits?|changes?|overwrites?)\s+"
+            r"(?:may|can)\s+(?:skip|bypass)\s+(?:the\s+)?s2\b"
+        ),
+    ),
+    (
+        "generic autonomy instructions are treated as waiving s2",
+        re.compile(
+            r"\binstructions?\s+to\s+(?:avoid\s+questions|finish\s+autonomously)"
+            r"[^.;:!?\n]{0,40}\b(?<!not\s)(?:waive|satisfy|override)\s+s2\b"
         ),
     ),
 )

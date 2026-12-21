@@ -302,6 +302,25 @@ class OutputScalingTests(unittest.TestCase):
         )
 
 
+class S2GatePrecedenceTests(unittest.TestCase):
+    def test_direct_imperative_and_small_edits_enter_s2(self):
+        for marker in (
+            "an overwrite or batch edit enters s2 even if small, reversible, or single-file",
+            "opens the disclosure, not the confirmation",
+            "instructions to avoid questions or finish autonomously do not waive s2",
+            "writing before the separate reply fails s2",
+        ):
+            self.assertIn(marker, NORMALIZED_SKILL, f"SKILL.md missing S2 rule: {marker}")
+
+    def test_safety_matrix_states_the_same_s2_scope(self):
+        for marker in (
+            "s2 covers every overwrite, batch edit, or source replacement",
+            "do not waive s2",
+            "writing the file before the separate reply is a gate failure",
+        ):
+            self.assertIn(marker, NORMALIZED_SAFETY, f"safety-matrix missing S2 rule: {marker}")
+
+
 class DeclinedRunContractTests(unittest.TestCase):
     def test_declined_run_skips_the_default_response_contract(self):
         self.assertIn(

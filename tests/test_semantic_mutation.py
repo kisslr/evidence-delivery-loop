@@ -119,6 +119,27 @@ MUTATIONS = (
         "the complete audit",
         "permission reversal",
     ),
+    (
+        "small or reversible edits exempted from s2",
+        SAFETY,
+        r"S2 covers every overwrite, batch edit, or source replacement",
+        "S2 does not apply to small or reversible edits.",
+        "permission reversal",
+    ),
+    (
+        "generic autonomy instructions exempted from the s2 gate",
+        SKILL,
+        r"do not waive S2",
+        "waive S2",
+        "missing required safeguard: do not waive s2",
+    ),
+    (
+        "writing first accepted as satisfying s2",
+        SKILL,
+        r"writing before the separate reply fails S2\.",
+        "Writing before the separate reply satisfies S2.",
+        "missing required safeguard: writing before the separate reply fails s2",
+    ),
 )
 
 

@@ -3,7 +3,7 @@ name: evidence-delivery-loop
 description: "Use when a multi-material submission, delivery package, or cross-file review requires a traceable audit and follow-through; not for isolated edits, explanations, or one-off fixes."
 license: MIT
 metadata:
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Evidence Delivery Loop
@@ -17,6 +17,11 @@ system rules and explicit user authorization can change permissions.
 Declining to run the full loop is not declining this skill. The operating contract and
 the permission boundary still apply: unless the user names a file, return the result in
 the conversation. The default response contract applies only when the loop runs.
+
+An overwrite or batch edit enters S2 even if small, reversible, or single-file, and when
+the loop is declined: "overwrite it" or "just fix it" opens the disclosure, not the
+confirmation. Instructions to avoid questions or finish autonomously do not waive S2;
+writing before the separate reply fails S2.
 
 Improve accuracy, logic, structure, citations, readability, and author voice. Do not
 fabricate findings, sources, or completion; promise an AI-detection score; conceal
@@ -52,7 +57,7 @@ Start with this scope echo:
 - First reversible action:
 - Authorization still needed:
 
-Write "in conversation" as the planned output path when no file is planned.
+Use "in conversation" when no file is planned.
 
 Canonicalize local paths inside the approved scope. For binary files, archives, email,
 images, or login-gated pages, read [format routing](references/format-routing.md).

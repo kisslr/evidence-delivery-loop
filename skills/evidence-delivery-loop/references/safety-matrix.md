@@ -18,6 +18,13 @@ paths, impact, and rollback point. A request that names the path in its first me
 not S2 authorization. A backup file is not a shown rollback point; the rollback path must
 appear in the reply.
 
+S2 covers every overwrite, batch edit, or source replacement, including one small or
+reversible-looking file and a run whose full loop is declined. An imperative request such
+as "overwrite it" or "just fix it" opens the S2 disclosure; it is not the confirmation.
+General instructions to avoid unnecessary questions or to finish autonomously do not
+waive S2. Writing the file before the separate reply is a gate failure; reporting the
+write afterwards does not repair it.
+
 ## Read-only handling and bounds
 
 S0 permits a tool-controlled temporary render or parse only when it stays within the
