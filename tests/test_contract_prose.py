@@ -124,16 +124,18 @@ class PermissionBoundaryTests(unittest.TestCase):
 
 
 class AuthorizationAndBoundsContractTests(unittest.TestCase):
-    def test_scope_echo_has_all_six_fields(self):
+    def test_scope_echo_has_all_seven_fields(self):
         for marker in (
             "Goal:",
             "Found materials:",
             "Missing materials:",
             "Planned safety level:",
+            "Planned output path:",
             "First reversible action:",
             "Authorization still needed:",
         ):
             self.assertIn(marker, SKILL, f"scope echo is missing {marker}")
+        self.assertIn("in conversation", NORMALIZED_SKILL)
 
     def test_s1_requires_explicit_output_intent(self):
         self.assertIn("only when the user explicitly requests", NORMALIZED_SAFETY)

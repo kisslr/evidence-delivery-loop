@@ -48,8 +48,11 @@ Start with this scope echo:
 - Found materials:
 - Missing materials:
 - Planned safety level:
+- Planned output path:
 - First reversible action:
 - Authorization still needed:
+
+Write "in conversation" as the planned output path when no file is planned.
 
 Canonicalize local paths inside the approved scope. For binary files, archives, email,
 images, or login-gated pages, read [format routing](references/format-routing.md).
