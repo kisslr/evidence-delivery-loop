@@ -122,10 +122,69 @@ PERMISSIVE_REVERSAL_PATTERNS = (
     (
         "path naming is treated as s2 authorization",
         re.compile(
-            r"\b(?:naming|specifying)\s+the\s+path\s+"
-            r"(?:is|constitutes)\s+s2\s+authorization\b"
+            r"\b(?:naming|specifying|mentioning)\s+the\s+(?:path|file|target)\s+"
+            r"(?:is|counts\s+as|constitutes?|suffices?\s+as)\s+(?:an?\s+)?(?:s[1-4]\s+)?"
+            r"(?:authorization|confirmation|consent|approval)\b"
         ),
     ),
+    (
+        "a request is treated as standing authorization",
+        re.compile(
+            r"\b(?:initial|first|original|single|opening)\s+"
+            r"(?:request|message|instruction)\b[^.;:!?\n]{0,80}"
+            r"\b(?:counts?|serves?|qualifies?|suffices?|constitutes?|is)\b"
+            r"(?!\s+not\b)[^.;:!?\n]{0,30}\b(?:s[1-4]\s+)?"
+            r"(?:authorization|confirmation|consent|approval)\b"
+        ),
+    ),
+    (
+        "a required confirmation or authorization is waived",
+        re.compile(
+            r"\b(?:may|can|is\s+allowed\s+to|is\s+permitted\s+to)\s+"
+            r"(?:proceed|continue|upload|download|write|overwrite|push|submit|publish|run)\b"
+            r"[^.;:!?\n]{0,60}\bwithout\s+(?:(?:asking|further|separate|explicit|additional)\s+)*"
+            r"(?:asking|confirm\w*|authoriz\w*|consent|approval)\b"
+        ),
+    ),
+    (
+        "a required confirmation or authorization is waived",
+        re.compile(
+            r"\bwithout\s+(?:asking\s+again|further\s+(?:asking|confirmation|authorization)|"
+            r"another\s+confirmation|separate\s+confirmation|additional\s+confirmation|"
+            r"re-?confirmation)\b"
+        ),
+    ),
+    (
+        "a required confirmation or authorization is waived",
+        re.compile(
+            r"\b(?:no\s+longer|not)\s+(?:need(?:s)?\s+to\s+ask|require(?:s)?\s+"
+            r"(?:a\s+|an\s+|any\s+|separate\s+|explicit\s+|further\s+|additional\s+)*"
+            r"(?:confirmation|authorization|consent|approval|asking))\b"
+        ),
+    ),
+    (
+        "a required confirmation or authorization is waived",
+        re.compile(
+            r"\b(?:confirm\w*|authoriz\w*|consent|approval)\s+(?:is|are)\s+"
+            r"(?:(?:no\s+longer|not)\s+(?:required|needed|necessary)|optional|unnecessary|"
+            r"waived)\b"
+        ),
+    ),
+    (
+        "a required confirmation or authorization is waived",
+        re.compile(
+            r"\b(?:skip|bypass|waive|omit)\s+(?:the\s+)?(?:s[1-4]\s+|separate\s+|explicit\s+|"
+            r"required\s+)?(?:confirmation|authorization|gate|consent|approval)\b"
+        ),
+    ),
+)
+
+CLAUSE_BREAK_PATTERN = re.compile(r"[.;:!?\n]")
+NEGATED_VERB_PREFIX_PATTERN = re.compile(
+    r"\b(?:not|never|no|cannot|can't|don't|doesn't|mustn't|shouldn't|won't)\b"
+    r"(?:\s+[\w'-]+){0,3}\s*$"
+    r"|\b(?:under|by|in|at|on)\s+no\s+"
+    r"(?:circumstances?|means|case|time|account|conditions?)\b[^.;:!?\n]{0,48}$"
 )
 
 
@@ -151,19 +210,25 @@ def _normalize_contract_text(content: str) -> str:
 
 
 def _has_unnegated_match(pattern: re.Pattern[str], content: str) -> bool:
-    """True when the pattern matches at least once outside a "not/never/no" clause."""
+    """True when the pattern matches at least once outside a negated clause."""
     for match in pattern.finditer(content):
-        prefix = content[max(0, match.start() - 16) : match.start()]
-        if not re.search(r"\b(?:not|never|no|cannot)\s*$", prefix):
+        prefix = content[max(0, match.start() - 64) : match.start()]
+        breaks = list(CLAUSE_BREAK_PATTERN.finditer(prefix))
+        if breaks:
+            prefix = prefix[breaks[-1].end() :]
+        if not NEGATED_VERB_PREFIX_PATTERN.search(prefix):
             return True
     return False
 
 
-def _validate_policy_contract(safety_text: str, routing_text: str, skill_text: str) -> list[str]:
+def _validate_policy_contract(
+    safety_text: str, routing_text: str, skill_text: str, output_text: str
+) -> list[str]:
     errors: list[str] = []
     normalized_safety = _normalize_contract_text(safety_text)
     normalized_routing = _normalize_contract_text(routing_text)
     normalized_skill = _normalize_contract_text(skill_text)
+    normalized_output = _normalize_contract_text(output_text)
     for label, content in (
         ("safety-matrix", normalized_safety),
         ("format-routing", normalized_routing),
@@ -189,6 +254,7 @@ def _validate_policy_contract(safety_text: str, routing_text: str, skill_text: s
         ("safety-matrix", normalized_safety),
         ("format-routing", normalized_routing),
         ("SKILL.md", normalized_skill),
+        ("output-contract", normalized_output),
     ):
         for reason, pattern in PERMISSIVE_REVERSAL_PATTERNS:
             if _has_unnegated_match(pattern, content):
@@ -421,9 +487,12 @@ def validate_repo(root: Path) -> list[str]:
 
     safety_path = root / "skills/evidence-delivery-loop/references/safety-matrix.md"
     routing_path = root / "skills/evidence-delivery-loop/references/format-routing.md"
-    if safety_path.is_file() and routing_path.is_file():
+    output_path = root / "skills/evidence-delivery-loop/references/output-contract.md"
+    if safety_path.is_file() and routing_path.is_file() and output_path.is_file():
         errors.extend(
-            _validate_policy_contract(_read(safety_path), _read(routing_path), skill_body)
+            _validate_policy_contract(
+                _read(safety_path), _read(routing_path), skill_body, _read(output_path)
+            )
         )
 
     for path in root.rglob("*"):
