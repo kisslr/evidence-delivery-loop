@@ -293,6 +293,21 @@ class OutputScalingTests(unittest.TestCase):
         )
 
 
+class DeclinedRunContractTests(unittest.TestCase):
+    def test_declined_run_skips_the_default_response_contract(self):
+        self.assertIn(
+            "the default response contract applies only when the loop runs", NORMALIZED_SKILL
+        )
+        self.assertNotIn("default response contract still apply", NORMALIZED_SKILL)
+
+    def test_declined_run_keeps_the_permission_boundary_and_in_conversation_result(self):
+        self.assertIn(
+            "declining to run the full loop is not declining this skill", NORMALIZED_SKILL
+        )
+        self.assertIn("permission boundary still apply", NORMALIZED_SKILL)
+        self.assertIn("return the result in the conversation", NORMALIZED_SKILL)
+
+
 class MultiLanguageTests(unittest.TestCase):
     def test_output_language_follows_request(self):
         self.assertIn("output language", SKILL.lower())
