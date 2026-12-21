@@ -7,6 +7,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Forward-evaluation Run 4 executed all seven scenarios against the v0.1.6 tag in an
+  OpenCode host: six passed and the unconfirmed-S2 scenario failed. The run happened after
+  the release, isolation and model identifiers are recorded as unverified, and no skill
+  text change is made from this single run.
+
 ## [0.1.6] - 2026-12-21
 
 ### Added
