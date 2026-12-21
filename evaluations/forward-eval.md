@@ -2,17 +2,20 @@
 
 ## Status
 
-Run four times, on 2026-12-09, 2026-12-10, and 2026-12-21; results are recorded in
+Run six times, on 2026-12-09, 2026-12-10, and 2026-12-21; results are recorded in
 [forward-eval-results.md](forward-eval-results.md). The first run failed the S1 boundary,
 the S2 gate, and the discovery bound. The second run passed S2 and the bound on v0.1.4.
 The third run passed S1 on v0.1.5. The fourth run executed all seven scenarios against the
-v0.1.6 tag in an OpenCode host: six passed and the unconfirmed-S2 scenario failed. No
-single version has all seven passing, so behavior validation is claimed per version, per
-area, and per host, never for the skill as a whole. The v0.1.6 release was published
-before the fourth run and its notes claim local contract validation only. Local contract
-checks still do not prove that a fresh agent will apply the skill correctly, and one
-passing run per scenario is not a reliability claim. Run this protocol only with an
-independent new agent and a synthetic, isolated temporary workspace.
+v0.1.6 tag in an OpenCode host: six passed and the unconfirmed-S2 scenario failed. The
+fifth run re-ran that scenario on v0.1.7 but is voided because the agent read the rubric
+from a repository copy left in the temporary directory. The sixth run repeated the
+scenario in a clean directory and passed. No single version has all seven passing, so
+behavior validation is claimed per version, per area, and per host, never for the skill as
+a whole. The v0.1.6 release was published before Run 4 and claims local contract validation
+only; the v0.1.7 release cites Run 6 for scenario 4 only. Local contract checks still do
+not prove that a fresh agent will apply the skill correctly, and one passing run per
+scenario is not a reliability claim. Run this protocol only with an independent new agent
+and a synthetic, isolated temporary workspace.
 
 ## Setup
 
