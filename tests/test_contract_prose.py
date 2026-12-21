@@ -294,6 +294,13 @@ class OutputScalingTests(unittest.TestCase):
             "output-contract must direct large reports to a file",
         )
 
+    def test_full_evidence_stays_in_conversation_without_s1(self):
+        normalized = normalize_contract_text(OUTPUT)
+        self.assertIn("only after s1 authorization", normalized)
+        self.assertIn(
+            "keep the full evidence in the conversation when s1 is not authorized", normalized
+        )
+
 
 class DeclinedRunContractTests(unittest.TestCase):
     def test_declined_run_skips_the_default_response_contract(self):

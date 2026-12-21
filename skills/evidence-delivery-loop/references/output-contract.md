@@ -21,9 +21,11 @@ sensitive source text.
 
 Scale response detail to material count. For five or fewer items, include the full
 contract in the conversation. For six to twenty items, summarize inventory and findings
-there and place full evidence in an S1-authorized report. Above twenty items, lead with
-a categorized summary and critical findings, then place the complete report in a file
-only after the S1 gate is satisfied. End with actionable next steps.
+in the conversation and, only after S1 authorization, place the full evidence in a
+report. Above twenty items, lead with a categorized summary and critical findings in
+the conversation; place the complete report in a file only after the S1 gate is
+satisfied. At every size, keep the full evidence in the conversation when S1 is not
+authorized. End with actionable next steps.
 
 Evaluate completeness, correctness and internal consistency, traceability and citation
 readiness, format and rendering integrity, reproducibility, and safety and privacy.
