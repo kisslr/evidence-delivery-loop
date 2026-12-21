@@ -1,6 +1,6 @@
 # Evidence Delivery Loop
 
-> v0.1.5 | MIT | Python standard library only
+> v0.1.6 | MIT | Python standard library only
 
 Evidence Delivery Loop connects cross-material audit, retrospective review, planning,
 authorized remediation, and independent verification into a traceable delivery workflow.
@@ -23,7 +23,8 @@ Or invoke it directly:
     verifiable remediation plan; create or modify files only after I authorize it.
 
 No template is required. The first response contains the goal, found and missing
-materials, planned safety level, first reversible action, and remaining authorization.
+materials, planned safety level, planned output path, first reversible action, and
+remaining authorization.
 
 ## Permission Boundaries
 
@@ -79,9 +80,12 @@ authorization. Git push, login, download, and upload each remain independent S3 
 
 The runtime uses only the Python standard library; ruff adds lint and format checks during
 development, pinned to 0.17.6 in CI. The validator checks structure,
-frontmatter, conditional-reference links, sensitive patterns, and optional deployment
-parity; tests cover deterministic contracts and include mutation cases that must fail
-when a safeguard is reversed. The independent protocol at
+frontmatter, conditional-reference links, sensitive patterns, optional deployment
+parity, and a fixed set of semantic-reversal patterns for known sentence shapes; those
+patterns flag a rewritten safeguard or an appended permission waiver in SKILL.md and all
+three references. They are a regression guard, not full semantic verification. Tests
+cover deterministic contracts and include mutation cases that must fail when a safeguard
+is reversed or a permission is waived. The independent protocol at
 evaluations/forward-eval.md must use a fresh agent and a synthetic temporary workspace.
 Until it is run, release notes may claim only "local contract validation completed,"
 not behavior validation.

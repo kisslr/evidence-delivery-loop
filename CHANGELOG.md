@@ -7,8 +7,26 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-21
+
+### Added
+
+- The scope echo has a `Planned output path` field, filled with `in conversation` when no
+  file is planned, so an S1 grant given by confirming the scope echo names an explicit
+  path.
+- Validator patterns flag an initial request treated as standing authorization and
+  confirmations declared waived, optional, or no longer required. They run on SKILL.md and
+  all three references, including output-contract.md, which was not covered before.
+
 ### Changed
 
+- The declined-run clause keeps the operating contract, the permission boundary, and the
+  in-conversation result; the default response contract applies only when the loop runs.
+- The output contract keeps full evidence in the conversation at every material count
+  until S1 is authorized.
+- Negation handling for permission-reversal patterns reads the clause since the last
+  sentence break, so a restriction such as "under no circumstances allow loopback" is not
+  misread as permission.
 - CI runs on a push to any branch, so a short-lived branch is validated before it reaches
   `main` without opening a pull request.
 
@@ -99,7 +117,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Initial release: a bounded audit-to-delivery loop with S0-S4 authorization gates.
 
-[Unreleased]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/kisslr/evidence-delivery-loop/compare/v0.1.2...v0.1.3

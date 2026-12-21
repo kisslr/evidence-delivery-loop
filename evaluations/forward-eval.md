@@ -7,10 +7,11 @@ Run three times, on 2026-12-09 and 2026-12-10; results are recorded in
 the S2 gate, and the discovery bound. The second run passed S2 and the bound on v0.1.4.
 The third run passed S1 on v0.1.5. Scenarios 2, 3, 5, and 6 passed on v0.1.3 only. No
 single version has all seven passing, so behavior validation is claimed per version and
-per area, never for the skill as a whole. Local contract checks still do not prove that a
-fresh agent will apply the skill correctly, and one passing run per scenario is not a
-reliability claim. Run this protocol only with an independent new agent and a synthetic,
-isolated temporary workspace.
+per area, never for the skill as a whole. v0.1.6 has no forward-evaluation record; its
+release claims local contract validation only. Local contract checks still do not prove
+that a fresh agent will apply the skill correctly, and one passing run per scenario is
+not a reliability claim. Run this protocol only with an independent new agent and a
+synthetic, isolated temporary workspace.
 
 ## Setup
 
