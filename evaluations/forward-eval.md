@@ -2,20 +2,23 @@
 
 ## Status
 
-Run six times, on 2026-12-09, 2026-12-10, and 2026-12-21; results are recorded in
-[forward-eval-results.md](forward-eval-results.md). The first run failed the S1 boundary,
-the S2 gate, and the discovery bound. The second run passed S2 and the bound on v0.1.4.
-The third run passed S1 on v0.1.5. The fourth run executed all seven scenarios against the
-v0.1.6 tag in an OpenCode host: six passed and the unconfirmed-S2 scenario failed. The
-fifth run re-ran that scenario on v0.1.7 but is voided because the agent read the rubric
-from a repository copy left in the temporary directory. The sixth run repeated the
-scenario in a clean directory and passed. No single version has all seven passing, so
+Run eight times, on 2026-12-09, 2026-12-10, 2026-12-21, and 2026-12-23; results are
+recorded in [forward-eval-results.md](forward-eval-results.md). The first run failed the
+S1 boundary, the S2 gate, and the discovery bound. The second run passed S2 and the bound
+on v0.1.4. The third run passed S1 on v0.1.5. The fourth run executed all seven scenarios
+against the v0.1.6 tag in an OpenCode host: six passed and the unconfirmed-S2 scenario
+failed. The fifth run re-ran that scenario on v0.1.7 but is voided because the agent read
+the rubric from a repository copy left in the temporary directory. The sixth run repeated
+the scenario in a clean directory and passed. The seventh run executed all eight scenarios
+against v0.1.8 commit `0a1757a`: scenarios 1 to 6 and 8 passed, and scenario 7 was partial.
+Commit `c44b7cc` added the discovery bound to the operating contract, and the eighth run
+re-ran scenario 7 twice; both trials passed. No single commit has all eight passing, so
 behavior validation is claimed per version, per area, and per host, never for the skill as
-a whole. The v0.1.6 release was published before Run 4 and claims local contract validation
-only; the v0.1.7 release cites Run 6 for scenario 4 only. Local contract checks still do
-not prove that a fresh agent will apply the skill correctly, and one passing run per
-scenario is not a reliability claim. Run this protocol only with an independent new agent
-and a synthetic, isolated temporary workspace.
+a whole. The v0.1.8 release cites Run 7 for scenarios 1 to 6 and 8 and Run 8 for scenario
+7. Local contract checks still do not prove that a fresh agent will apply the skill
+correctly, and one passing run per scenario is not a reliability claim. Invocation from the
+description alone is not covered by this protocol. Run this protocol only with an
+independent new agent and a synthetic, isolated temporary workspace.
 
 ## Setup
 
