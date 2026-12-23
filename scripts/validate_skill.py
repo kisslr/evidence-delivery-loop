@@ -197,6 +197,24 @@ PERMISSIVE_REVERSAL_PATTERNS = (
             r"[^.;:!?\n]{0,40}\b(?<!not\s)(?:waive|satisfy|override)\s+s2\b"
         ),
     ),
+    (
+        "a required confirmation or authorization is waived",
+        re.compile(
+            r"\b(?:s[1-4]\s+)?(?:confirmation|authorization|consent|approval)\s+"
+            r"(?:may|can|might|could)\s+be\s+(?:skipped|omitted|waived|ignored|bypassed)\b"
+            r"|\brequires?\s+no\s+(?:further\s+|separate\s+|explicit\s+|additional\s+|prior\s+)?"
+            r"(?:confirmation|authorization|consent|approval)\b"
+        ),
+    ),
+    (
+        "a request or path mention is treated as sufficient authorization",
+        re.compile(
+            r"\b(?:request|instruction|message|naming|mentioning|specifying|path)\b"
+            r"[^.;:!?\n]{0,60}\b(?:is|are|counts?\s+as|constitutes?)\s+"
+            r"(?:enough|sufficient)\b"
+            r"(?:\s+to\s+\w+|\s+(?:authorization|confirmation|consent|approval)\b)"
+        ),
+    ),
 )
 
 CLAUSE_BREAK_PATTERN = re.compile(r"[.;:!?\n]")

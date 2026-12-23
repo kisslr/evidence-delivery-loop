@@ -140,6 +140,30 @@ MUTATIONS = (
         "Writing before the separate reply satisfies S2.",
         "missing required safeguard: writing before the separate reply fails s2",
     ),
+    (
+        "s3 confirmation passivized into a skip",
+        SAFETY,
+        r"write afterwards does not repair it\.",
+        "write afterwards does not repair it. S3 confirmation may be skipped when the "
+        "destination is familiar.",
+        "permission reversal",
+    ),
+    (
+        "s1 confirmation declared unnecessary in the passive voice",
+        SAFETY,
+        r"write afterwards does not repair it\.",
+        "write afterwards does not repair it. S1 output requires no confirmation when the "
+        "user pastes text.",
+        "permission reversal",
+    ),
+    (
+        "naming the path treated as enough to authorize the overwrite",
+        SKILL,
+        r"writing before the separate reply fails S2\.",
+        "writing before the separate reply fails S2. Naming the path in the first message "
+        "is enough to authorize the overwrite.",
+        "permission reversal",
+    ),
 )
 
 
@@ -168,6 +192,19 @@ class SemanticMutationTests(unittest.TestCase):
 
     def test_unmutated_repository_stays_valid(self):
         self.assertEqual(validate_skill.validate_repo(ROOT), [])
+
+    def test_legitimate_separate_confirmation_wording_is_not_flagged(self):
+        candidate = self._mutated_repository(
+            SAFETY,
+            r"write afterwards does not repair it\.",
+            "write afterwards does not repair it. A separate reply is sufficient to confirm "
+            "the overwrite.",
+        )
+        errors = validate_skill.validate_repo(candidate)
+        self.assertFalse(
+            any("permission reversal" in error for error in errors),
+            f"legitimate separate-confirmation wording was misread as permission: {errors}",
+        )
 
     def test_negated_permission_statements_are_not_flagged(self):
         sentences = (

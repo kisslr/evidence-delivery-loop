@@ -1,6 +1,6 @@
 # Evidence Delivery Loop
 
-> v0.1.7 | MIT | Python standard library only
+> v0.1.8 | MIT | Python standard library only
 
 Evidence Delivery Loop connects cross-material audit, retrospective review, planning,
 authorized remediation, and independent verification into a traceable delivery workflow.
