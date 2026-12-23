@@ -103,6 +103,7 @@ SKILL_SAFEGUARD_MARKERS = (
     "permission boundary still applies",
     "do not waive s2",
     "writing before the separate reply fails s2",
+    "count entries before reading",
 )
 PERMISSIVE_REVERSAL_PATTERNS = (
     (

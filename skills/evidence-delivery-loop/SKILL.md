@@ -28,8 +28,9 @@ fabricate findings, sources, or completion; promise an AI-detection score; conce
 provenance; or impersonate an author. Keep originals unchanged by default.
 
 Before working with a path, URL, archive, external processor, or write operation, read
-the [safety matrix](references/safety-matrix.md). Read only the reference needed for
-the present decision. Do not preload every reference.
+the [safety matrix](references/safety-matrix.md). Read only the reference the present
+decision needs. Count entries before reading any file; when the count exceeds a
+safety-matrix limit, stop the scan, report partial, and ask for a narrower scope.
 
 ## Activation and intake
 
@@ -41,11 +42,10 @@ one-off fix. The user may always invoke $evidence-delivery-loop explicitly.
 Accept natural language, local paths, attachments, pasted text, public links, or an
 authorized browser session. Infer the goal, likely format, and output language from the
 request. Preserve quotations in their original language unless translation is requested.
-No template is required.
 
 When no material is available, give a material checklist and pre-audit plan. When some
-material is missing, audit what is available, mark the missing dependency as blocked,
-and do not claim coverage that evidence cannot support.
+material is missing, audit what is available, mark the missing dependency blocked, and do
+not claim coverage evidence cannot support.
 
 Start with this scope echo:
 
@@ -137,8 +137,8 @@ re-validation. Do not automatically add more cycles.
 
 ## Skill coordination
 
-Coordination is conditional. Use another skill only when it is actually available in the
-current host. If planning-with-files is installed, let it own durable planning files in
+Use another skill only when it is actually available in the current host. If
+planning-with-files is installed, let it own durable planning files in
 the real target root; otherwise keep planning in the conversation and say so. Apply the
 same test to security-threat-model (explicit repository threat model only),
 chinese-citation-ready-writing (after evidence is verified), and skill-creator

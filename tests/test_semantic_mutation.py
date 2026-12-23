@@ -88,6 +88,13 @@ MUTATIONS = (
         "missing required safeguard: count entries before reading",
     ),
     (
+        "discovery bound dropped from the skill entrypoint",
+        SKILL,
+        r"Count entries before reading any file",
+        "Read files before counting entries",
+        "missing required safeguard: count entries before reading",
+    ),
+    (
         "an initial request treated as standing s2 confirmation",
         SKILL,
         r"appear in the reply\.",

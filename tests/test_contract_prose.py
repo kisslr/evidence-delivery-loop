@@ -320,6 +320,13 @@ class S2GatePrecedenceTests(unittest.TestCase):
         ):
             self.assertIn(marker, NORMALIZED_SAFETY, f"safety-matrix missing S2 rule: {marker}")
 
+    def test_discovery_bound_appears_in_the_operating_contract(self):
+        self.assertIn("count entries before reading any file", NORMALIZED_SKILL)
+        self.assertIn(
+            "when the count exceeds a safety-matrix limit, stop the scan, report partial",
+            NORMALIZED_SKILL,
+        )
+
 
 class DeclinedRunContractTests(unittest.TestCase):
     def test_declined_run_skips_the_default_response_contract(self):
